@@ -27,6 +27,10 @@
     --color-accent: #a274ff;
     --color-accent-ink: #0d0a1f;
     --color-highlight: #a274ff;
+    --color-bg-alt: #120d28;
+    --accent-soft: rgb(162 116 255 / 0.12);
+    --accent-line: rgb(162 116 255 / 0.35);
+    --accent-glow: rgb(162 116 255 / 0.45);
 
     /* Darker bands (header, hero, closing call to action, footer) */
     --band-bg: #090617;
@@ -142,6 +146,12 @@ h3 {
 
 .section--tight {
     padding-top: 0;
+}
+
+/* Slightly lighter background so neighboring sections read as separate */
+.section--alt {
+    border-block: 1px solid var(--color-line);
+    background: var(--color-bg-alt);
 }
 
 .section-head {
@@ -439,15 +449,27 @@ h3 {
 /* Site footer */
 
 .closer {
-    padding: 40px 0;
+    padding: 56px 0 64px;
 }
 
-.closer .container {
+/* Centered panel with a purple glow so the page ends on a strong note */
+.closer-panel {
     display: flex;
-    flex-wrap: wrap;
+    flex-direction: column;
     align-items: center;
-    justify-content: space-between;
-    gap: 18px;
+    gap: 24px;
+    padding-block: 52px;
+    border: 1px solid var(--accent-line);
+    border-radius: 16px;
+    background:
+        radial-gradient(ellipse 70% 90% at 50% 0%, rgb(162 116 255 / 0.3), transparent 70%),
+        linear-gradient(135deg, #1c1340, #110b29);
+    box-shadow: 0 30px 80px -40px var(--accent-glow);
+    text-align: center;
+}
+
+.closer-panel .cta-row {
+    justify-content: center;
 }
 
 .site-footer {
@@ -544,6 +566,71 @@ h3 {
     background: var(--color-surface);
 }
 
+/* Content cards lift slightly on hover */
+.audience-grid .card,
+.service-card,
+.phase-body,
+.contact-card,
+blockquote {
+    transition:
+        transform 0.2s ease,
+        border-color 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+.audience-grid .card:hover,
+.service-card:hover,
+.phase-body:hover,
+.contact-card:hover,
+blockquote:hover {
+    transform: translateY(-4px);
+    border-color: var(--accent-line);
+    box-shadow: 0 18px 40px -24px var(--accent-glow);
+}
+
+/* Line icon in a tinted square at the top of a card */
+.card-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    margin-bottom: 6px;
+    border: 1px solid var(--accent-line);
+    border-radius: 10px;
+    background: var(--accent-soft);
+    color: var(--color-accent);
+}
+
+.card-icon svg {
+    width: 22px;
+    height: 22px;
+}
+
+/* Sections fade up as they scroll into view (see assets/js/reveal.js) */
+.reveal-ready .reveal {
+    opacity: 0;
+    translate: 0 20px;
+    transition:
+        opacity 0.7s ease,
+        translate 0.7s ease;
+}
+
+.reveal-ready .reveal.is-visible {
+    opacity: 1;
+    translate: 0 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .audience-grid .card:hover,
+    .service-card:hover,
+    .phase-body:hover,
+    .contact-card:hover,
+    blockquote:hover {
+        transform: none;
+    }
+}
+
 /* Testimonials */
 
 blockquote {
@@ -559,8 +646,8 @@ blockquote {
 
 blockquote::before {
     content: '\201C';
-    height: 26px;
-    font: 800 3.4rem/0.7 var(--font-display);
+    height: 40px;
+    font: 800 5.2rem/0.85 var(--font-display);
     color: var(--color-accent);
 }
 
@@ -570,8 +657,11 @@ blockquote p {
 }
 
 blockquote footer {
+    display: flex;
+    align-items: center;
+    gap: 14px;
     margin-top: auto;
-    padding-top: 14px;
+    padding-top: 16px;
     border-top: 1px solid var(--color-line);
     font-size: 0.9rem;
     color: var(--color-muted);
@@ -580,6 +670,22 @@ blockquote footer {
 blockquote footer b {
     display: block;
     color: var(--color-ink);
+}
+
+/* Client logo beside the name */
+.quote-logo {
+    flex-shrink: 0;
+    width: auto;
+    max-width: 110px;
+    height: 44px;
+    object-fit: contain;
+}
+
+/* Wide wordmark: show only the round monogram at its left end */
+.quote-logo--crop {
+    width: 44px;
+    object-fit: cover;
+    object-position: left center;
 }
 
 /* Forms */
@@ -647,8 +753,54 @@ button:disabled {
 
 .page-head {
     /* Top and bottom only, so .container keeps its side padding */
-    padding-top: 44px;
-    padding-bottom: 40px;
+    padding-top: 56px;
+    padding-bottom: 52px;
+}
+
+/* Inner page header: a smaller version of the home hero's glow and grid */
+.page-hero {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    border-bottom: 1px solid var(--band-line);
+}
+
+.page-hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background-image:
+        linear-gradient(rgb(162 116 255 / 0.07) 1px, transparent 1px),
+        linear-gradient(90deg, rgb(162 116 255 / 0.07) 1px, transparent 1px);
+    background-size: 48px 48px;
+    -webkit-mask-image: radial-gradient(ellipse 55% 90% at 25% 30%, #000 10%, transparent 70%);
+    mask-image: radial-gradient(ellipse 55% 90% at 25% 30%, #000 10%, transparent 70%);
+}
+
+.page-hero::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: radial-gradient(circle 380px at 15% 15%, rgb(162 116 255 / 0.18), transparent 70%);
+    pointer-events: none;
+}
+
+/* A page that is only a header (the 404 page) lets it fill the screen */
+main:has(> .page-hero:only-child) {
+    display: flex;
+    flex-direction: column;
+}
+
+.page-hero:only-child {
+    flex: 1;
+    border-bottom: 0;
+}
+
+/* The section right under a page header needs its top padding back */
+.page-hero + .section--tight {
+    padding-top: 48px;
 }
 
 .page-head h1,
@@ -660,7 +812,36 @@ button:disabled {
 /* Home: hero */
 
 .hero {
-    padding: 60px 0 64px;
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    padding: 72px 0 80px;
+}
+
+/* Faint grid that fades out from behind the headline */
+.hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background-image:
+        linear-gradient(rgb(162 116 255 / 0.07) 1px, transparent 1px),
+        linear-gradient(90deg, rgb(162 116 255 / 0.07) 1px, transparent 1px);
+    background-size: 48px 48px;
+    -webkit-mask-image: radial-gradient(ellipse 60% 75% at 30% 40%, #000 15%, transparent 75%);
+    mask-image: radial-gradient(ellipse 60% 75% at 30% 40%, #000 15%, transparent 75%);
+}
+
+/* Soft purple glows behind the headline and the checklist */
+.hero::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background:
+        radial-gradient(circle 420px at 18% 20%, rgb(162 116 255 / 0.2), transparent 70%),
+        radial-gradient(circle 360px at 82% 55%, rgb(162 116 255 / 0.14), transparent 70%);
+    pointer-events: none;
 }
 
 .hero-grid {
@@ -708,9 +889,12 @@ button:disabled {
 /* "Included in every build" checklist in the hero */
 .build-spec {
     padding: 24px;
-    border: 1px solid var(--band-line);
+    border: 1px solid var(--accent-line);
     border-radius: var(--radius);
-    background: rgb(255 255 255 / 0.04);
+    background: linear-gradient(180deg, rgb(162 116 255 / 0.1), rgb(255 255 255 / 0.03));
+    box-shadow:
+        0 0 0 4px rgb(162 116 255 / 0.05),
+        0 24px 60px -24px var(--accent-glow);
     font-family: var(--font-mono);
     font-size: 0.86rem;
 }
@@ -755,30 +939,78 @@ button:disabled {
     padding-top: 40px;
 }
 
-.logo-row {
-    display: grid;
-    grid-template-columns: repeat(7, minmax(0, 1fr));
-    align-items: center;
-    justify-items: center;
-    gap: 24px 28px;
+/* Logos scroll in a slow loop. The row is repeated once (clone is hidden from
+   screen readers) and the track slides by exactly one row, so the loop is seamless.
+   The edges fade so logos ease in and out. */
+.logo-marquee {
     margin-top: 18px;
+    overflow: hidden;
+    -webkit-mask-image: linear-gradient(to right, transparent, #000 12%, #000 88%, transparent);
+    mask-image: linear-gradient(to right, transparent, #000 12%, #000 88%, transparent);
+}
+
+.logo-track {
+    display: flex;
+    width: max-content;
+    animation: logo-scroll 40s linear infinite;
+}
+
+.logo-marquee:hover .logo-track {
+    animation-play-state: paused;
+}
+
+.logo-row {
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    gap: 64px;
+    padding-right: 64px;
 }
 
 .logo-row img {
+    flex-shrink: 0;
     width: auto;
-    max-width: 100%;
     height: 88px;
     object-fit: contain;
 }
 
 .logo-row .logo--wide {
-    grid-column: span 2;
-    width: 100%;
-    height: auto;
+    height: 60px;
 }
 
 .logo-row .logo--tall {
     height: 104px;
+}
+
+@keyframes logo-scroll {
+    to {
+        transform: translateX(-50%);
+    }
+}
+
+/* Reduced motion: no scrolling, just the original still row */
+@media (prefers-reduced-motion: reduce) {
+    .logo-marquee {
+        -webkit-mask-image: none;
+        mask-image: none;
+    }
+
+    .logo-track {
+        width: auto;
+        animation: none;
+    }
+
+    .logo-marquee .logo-row {
+        flex-wrap: wrap;
+        justify-content: center;
+        width: 100%;
+        gap: 24px 40px;
+        padding-right: 0;
+    }
+
+    .logo-row--clone {
+        display: none;
+    }
 }
 
 .logo--mono {
@@ -807,9 +1039,9 @@ button:disabled {
 
 .about {
     display: grid;
-    grid-template-columns: 230px minmax(0, 1fr);
-    align-items: start;
-    gap: 36px;
+    grid-template-columns: 320px minmax(0, 1fr);
+    align-items: center;
+    gap: 52px;
 }
 
 .founder {
@@ -818,10 +1050,13 @@ button:disabled {
     aspect-ratio: 1;
     border-radius: var(--radius);
     object-fit: cover;
+    box-shadow:
+        0 0 0 1px var(--color-line),
+        14px 14px 0 0 rgb(162 116 255 / 0.16);
 }
 
 .about-text p {
-    max-width: 62ch;
+    max-width: 72ch;
     color: var(--color-muted);
 }
 
@@ -833,7 +1068,7 @@ button:disabled {
     display: flex;
     align-items: center;
     gap: 16px;
-    max-width: 62ch;
+    max-width: 72ch;
     margin-top: 22px;
     padding-top: 20px;
     border-top: 1px solid var(--color-line);
@@ -893,7 +1128,46 @@ button:disabled {
     list-style: none;
 }
 
+.phases {
+    position: relative;
+}
+
+/* Line joining the numbered dots, from the first dot to the last */
+.phases::before {
+    content: '';
+    position: absolute;
+    top: 21px;
+    left: 22px;
+    right: calc((100% - 64px) / 5 - 22px);
+    height: 2px;
+    background: linear-gradient(90deg, var(--color-accent), var(--accent-line));
+}
+
+.phase {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.phase-dot {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    border: 1px solid var(--color-accent);
+    border-radius: 50%;
+    background: var(--color-bg-alt);
+    box-shadow:
+        0 0 0 6px var(--color-bg-alt),
+        0 0 24px -4px var(--accent-glow);
+    font: 600 1rem var(--font-mono);
+    color: var(--color-accent);
+}
+
 .phases .card {
+    flex: 1;
     gap: 6px;
     padding: 18px;
 }
@@ -976,6 +1250,10 @@ button:disabled {
 
 .tier--featured {
     border: 2px solid var(--color-accent);
+    background: linear-gradient(180deg, rgb(162 116 255 / 0.14), var(--color-surface) 45%);
+    box-shadow:
+        0 0 0 6px rgb(162 116 255 / 0.06),
+        0 30px 70px -30px var(--accent-glow);
 }
 
 .tier-flag {
@@ -1087,6 +1365,24 @@ button:disabled {
     max-width: 820px;
 }
 
+/* Heading on the left, questions on the right */
+.faq-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.4fr);
+    align-items: start;
+    gap: 48px;
+}
+
+.faq-layout .section-head {
+    position: sticky;
+    top: 32px;
+    margin-bottom: 0;
+}
+
+.faq-layout .faq {
+    max-width: none;
+}
+
 details {
     padding: 16px 0;
     border-top: 1px solid var(--color-line);
@@ -1152,8 +1448,38 @@ details p {
     color: var(--color-muted);
 }
 
-.contact-direct a {
+.contact-card {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 14px 16px;
+    border: 1px solid var(--color-line);
+    border-radius: var(--radius);
+    background: var(--color-surface);
+    text-decoration: none;
+}
+
+.contact-card .card-icon {
+    flex-shrink: 0;
+    margin-bottom: 0;
+}
+
+.contact-value {
+    color: var(--color-ink);
     overflow-wrap: anywhere;
+}
+
+.contact-card:hover .contact-value {
+    text-decoration: underline;
+}
+
+/* The form is the main thing on the page */
+.contact form {
+    border-color: var(--accent-line);
+    background: linear-gradient(180deg, rgb(162 116 255 / 0.08), var(--color-surface) 40%);
+    box-shadow:
+        0 0 0 6px rgb(162 116 255 / 0.05),
+        0 30px 70px -30px var(--accent-glow);
 }
 
 /* The prepared email shown after the form is submitted */
@@ -1202,12 +1528,22 @@ details p {
         grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 
-    .logo-row {
-        grid-template-columns: repeat(4, minmax(0, 1fr));
-    }
-
     .founder {
         max-width: 260px;
+    }
+
+    .phases::before {
+        display: none;
+    }
+
+    .faq-layout {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 8px;
+    }
+
+    .faq-layout .section-head {
+        position: static;
+        margin-bottom: 22px;
     }
 }
 
@@ -1249,7 +1585,20 @@ details p {
     }
 
     .logo-row {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 40px;
+        padding-right: 40px;
+    }
+
+    .logo-row img {
+        height: 64px;
+    }
+
+    .logo-row .logo--wide {
+        height: 44px;
+    }
+
+    .logo-row .logo--tall {
+        height: 76px;
     }
 
     .tier,
