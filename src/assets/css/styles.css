@@ -681,13 +681,6 @@ blockquote footer b {
     object-fit: contain;
 }
 
-/* Wide wordmark: show only the round monogram at its left end */
-.quote-logo--crop {
-    width: 44px;
-    object-fit: cover;
-    object-position: left center;
-}
-
 /* Forms */
 
 form {
