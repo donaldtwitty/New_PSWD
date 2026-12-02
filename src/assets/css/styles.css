@@ -1615,6 +1615,13 @@ details p {
 }
 
 /* Glyph stands in the corner with a speech bubble beside him */
+/* Leave room below the footer so the fixed launcher doesn't cover its links */
+@media (max-width: 1680px) {
+    body:has(.assistant) .site-footer {
+        padding-bottom: 140px;
+    }
+}
+
 .assistant-launcher {
     display: inline-flex;
     align-items: flex-end;
