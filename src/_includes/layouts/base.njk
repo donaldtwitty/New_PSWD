@@ -67,5 +67,9 @@
         {%- endfor %}
         <script src="/assets/js/nav.js" defer></script>
         <script src="/assets/js/reveal.js" defer></script>
+        {%- if assistant.endpoint %}
+        {% include "partials/assistant.njk" %}
+        <script src="/assets/js/assistant.js" defer></script>
+        {%- endif %}
     </body>
 </html>

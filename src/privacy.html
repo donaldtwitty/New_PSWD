@@ -8,7 +8,9 @@ closer: false
     <div class="container page-head">
         <p class="eyebrow">Privacy</p>
         <h1>Privacy policy</h1>
-        <p class="lede">Last updated November 25, 2026.</p>
+        <p class="lede">
+            Last updated {{ 'December 1, 2026' if assistant.endpoint else 'November 25, 2026' }}.
+        </p>
     </div>
 </div>
 <div class="section section--tight">
@@ -30,6 +32,15 @@ closer: false
                 your name, email address, organization type, what you need, your current website if
                 you share it, and your message.
             </p>
+            {%- if assistant.endpoint %}
+            <p>
+                <b>When you chat with {{ assistant.name }}:</b>
+                the messages you type, so the AI assistant can reply. The conversation is kept in
+                your browser only until you close the tab. I don't store it or see it unless you
+                choose "Send this chat to Donald", which emails me the conversation with the name
+                and email address you enter.
+            </p>
+            {%- endif %}
             <p>
                 <b>When you email or call:</b>
                 whatever you choose to include, plus your email address or phone number.
@@ -51,6 +62,19 @@ closer: false
                     <b>Web3Forms</b>
                     delivers contact form messages to my inbox.
                 </li>
+                {%- if assistant.endpoint %}
+                <li>
+                    <b>Anthropic</b>
+                    provides Claude, the AI model behind {{ assistant.name }}. It processes chat
+                    messages to write replies, under Anthropic's own privacy policy, and doesn't use
+                    them to train its models.
+                </li>
+                <li>
+                    <b>Cloudflare</b>
+                    passes chat messages between this site and Anthropic. Like most hosts, it may
+                    log technical details such as IP addresses for security and to limit abuse.
+                </li>
+                {%- endif %}
                 <li>
                     <b>Zoho Mail</b>
                     hosts my business email.

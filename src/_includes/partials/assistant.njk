@@ -1,0 +1,107 @@
+{#- Glyph chat assistant. Only included when assistant.endpoint is set; see src/_data/assistant.js. -#}
+<div
+    class="assistant"
+    data-assistant
+    data-endpoint="{{ assistant.endpoint }}"
+    data-form-endpoint="{{ site.contactForm.endpoint }}"
+    data-form-key="{{ site.contactForm.accessKey }}"
+    data-booking-url="{{ site.bookingUrl }}"
+>
+    <p class="assistant-teaser" data-assistant-teaser hidden>
+        <button type="button" class="assistant-teaser-text" data-assistant-open>
+            Questions about your website? I'm {{ assistant.name }}. Ask me anything.
+        </button>
+        <button type="button" class="assistant-icon-btn" data-assistant-teaser-close aria-label="Dismiss">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg>
+        </button>
+    </p>
+    <button
+        type="button"
+        class="assistant-launcher"
+        data-assistant-open
+        aria-expanded="false"
+        aria-controls="assistant-panel"
+    >
+        <span class="assistant-launcher-label">Ask {{ assistant.name }}</span>
+        <img src="/assets/img/glyph/glyph-launcher.webp" alt="" width="105" height="120" />
+    </button>
+
+    <section
+        id="assistant-panel"
+        class="assistant-panel"
+        role="dialog"
+        aria-labelledby="assistant-title"
+        hidden
+    >
+        <header class="assistant-head">
+            <img src="/assets/img/glyph/glyph-launcher.webp" alt="" width="56" height="64" />
+            <div class="assistant-head-text">
+                <h2 id="assistant-title">{{ assistant.name }}</h2>
+                <p>AI assistant for {{ site.name }}</p>
+            </div>
+            <button type="button" class="assistant-icon-btn" data-assistant-reset aria-label="Start a new chat" title="Start a new chat">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.4-5.7M4 4v4h4" /></svg>
+            </button>
+            <button type="button" class="assistant-icon-btn" data-assistant-close aria-label="Close chat" title="Close">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg>
+            </button>
+        </header>
+
+        <div class="assistant-log" data-assistant-log aria-live="polite">
+            <div class="assistant-welcome" data-assistant-welcome>
+                <img src="/assets/img/glyph/glyph-wave.webp" alt="" width="120" height="137" loading="lazy" />
+                <p>
+                    Hi, I'm {{ assistant.name }}! I can answer questions about websites, pricing
+                    and how a project works. What are you working on?
+                </p>
+            </div>
+            <div class="assistant-chips" data-assistant-chips>
+                <button type="button" data-assistant-ask>How much does a website cost?</button>
+                <button type="button" data-assistant-ask>How long does a project take?</button>
+                <button type="button" data-assistant-ask>Can you fix my current site?</button>
+                <button type="button" data-assistant-ask>What is AI search readiness?</button>
+            </div>
+        </div>
+
+        <form class="assistant-input" data-assistant-form>
+            <label class="visually-hidden" for="assistant-message">Message {{ assistant.name }}</label>
+            <textarea
+                id="assistant-message"
+                rows="1"
+                maxlength="1500"
+                placeholder="Ask about websites, pricing, timelines..."
+                data-assistant-message
+            ></textarea>
+            <button type="submit" class="assistant-send" aria-label="Send">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6" /></svg>
+            </button>
+        </form>
+
+        <form class="assistant-handoff" data-assistant-handoff hidden>
+            <p class="assistant-handoff-title">Send this chat to Donald</p>
+            <p>He'll read it and reply by email, usually within one business day.</p>
+            <label for="assistant-handoff-name">Name</label>
+            <input id="assistant-handoff-name" name="name" type="text" autocomplete="name" required />
+            <label for="assistant-handoff-email">Email</label>
+            <input id="assistant-handoff-email" name="email" type="email" autocomplete="email" required />
+            {#- Spam trap: hidden from people, bots tend to fill it in #}
+            <input type="checkbox" name="botcheck" class="visually-hidden" tabindex="-1" aria-hidden="true" />
+            <div class="assistant-handoff-actions">
+                <button type="submit" class="btn">Send</button>
+                <button type="button" class="btn btn--ghost" data-assistant-handoff-cancel>Cancel</button>
+            </div>
+            <p class="assistant-status" data-assistant-handoff-status role="status"></p>
+        </form>
+
+        <footer class="assistant-foot">
+            <button type="button" class="assistant-link-btn" data-assistant-handoff-open>
+                Send this chat to Donald
+            </button>
+            <p>
+                {{ assistant.name }} is an AI and can make mistakes. Please don't share sensitive
+                information.
+                <a href="/privacy.html">Privacy</a>
+            </p>
+        </footer>
+    </section>
+</div>

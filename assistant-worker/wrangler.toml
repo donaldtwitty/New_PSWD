@@ -1,0 +1,23 @@
+# Cloudflare Worker for the Glyph chat assistant. See README.md.
+name = "glyph-assistant"
+main = "src/index.js"
+compatibility_date = "2026-11-01"
+compatibility_flags = ["nodejs_compat"]
+
+# Public address: https://glyph-assistant.donald-74f.workers.dev (no extra preview addresses)
+workers_dev = true
+preview_urls = false
+
+[vars]
+# Sites allowed to call the chat. Local preview addresses are for testing.
+ALLOWED_ORIGINS = "https://purposefulsolutionswebdesign.com,https://www.purposefulsolutionswebdesign.com,http://localhost:8080,http://localhost:8765"
+MOCK = "0"
+
+# At most 15 messages a minute from one visitor
+[[ratelimits]]
+name = "CHAT_LIMITER"
+namespace_id = "1001"
+
+  [ratelimits.simple]
+  limit = 15
+  period = 60

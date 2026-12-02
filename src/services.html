@@ -170,6 +170,37 @@ description: 'Website design and rebuilds, local SEO and AI search readiness, AI
         </div>
     </div>
 </div>
+{%- if assistant.endpoint %}
+<div class="section">
+    <div class="container glyph-feature reveal">
+        <div>
+            <p class="eyebrow">AI assistant, live on this site</p>
+            <h2>Meet {{ assistant.name }}. Then picture one on your site.</h2>
+            <p class="lede">
+                {{ assistant.name }} is the assistant I built for my own business. Ask it about
+                pricing, timelines or what I'd do with your site, and it answers in seconds, day or
+                night.
+            </p>
+            <ul>
+                <li>Trained on your services, hours, prices and policies</li>
+                <li>Answers common questions at any hour, in plain language</li>
+                <li>Sends the conversation to you when a visitor is ready to talk</li>
+                <li>Says so when it doesn't know, instead of guessing</li>
+            </ul>
+            <button type="button" class="btn" data-assistant-open>
+                Try {{ assistant.name }} now
+            </button>
+        </div>
+        <img
+            src="/assets/img/glyph/glyph-typing.webp"
+            alt="{{ assistant.name }}, the purple Purposeful Solutions mascot, typing on a laptop"
+            width="429"
+            height="560"
+            loading="lazy"
+        />
+    </div>
+</div>
+{%- endif %}
 <div class="section section--alt">
     <div class="container">
         <div class="section-head reveal">
