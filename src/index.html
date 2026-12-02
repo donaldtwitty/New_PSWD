@@ -109,6 +109,15 @@ scripts: ['showcase.js']
                     decoding="async"
                 />
                 <img
+                    class="logo--tall"
+                    src="/assets/img/jordi.png"
+                    alt="Jordi Does It"
+                    width="300"
+                    height="300"
+                    loading="lazy"
+                    decoding="async"
+                />
+                <img
                     src="/assets/img/wtw.png"
                     alt="Women to Women Ministry"
                     width="147"
@@ -157,6 +166,15 @@ scripts: ['showcase.js']
                     src="/assets/img/taor.png"
                     alt=""
                     width="319"
+                    height="300"
+                    loading="lazy"
+                    decoding="async"
+                />
+                <img
+                    class="logo--tall"
+                    src="/assets/img/jordi.png"
+                    alt=""
+                    width="300"
                     height="300"
                     loading="lazy"
                     decoding="async"
@@ -355,9 +373,11 @@ scripts: ['showcase.js']
 </section>
 
 <section class="section" aria-labelledby="work-title">
+    {# Projects come from src/_data/work.json, newest first. The first is the feature. #} {% set
+    feature = work[0] %}
     <div class="container section-head reveal">
         <p class="eyebrow">Recent work</p>
-        <h2 id="work-title">The Art of Rucking</h2>
+        <h2 id="work-title">{{ feature.name }}</h2>
     </div>
     <div class="container showcase reveal">
         <div class="showcase-media">
@@ -366,12 +386,12 @@ scripts: ['showcase.js']
                     <span></span>
                     <span></span>
                     <span></span>
-                    <b>theartofrucking.com</b>
+                    <b>{{ feature.domain }}</b>
                 </div>
                 <video
                     class="showcase-video"
-                    src="/assets/video/taor-desktop.mp4"
-                    poster="/assets/video/taor-desktop.jpg"
+                    src="/assets/video/{{ feature.video }}-desktop.mp4"
+                    poster="/assets/video/{{ feature.video }}-desktop.jpg"
                     width="1280"
                     height="720"
                     muted
@@ -380,14 +400,14 @@ scripts: ['showcase.js']
                     preload="none"
                 ></video>
                 <figcaption class="visually-hidden">
-                    Scrolling through The Art of Rucking website on a desktop browser
+                    Scrolling through {{ feature.name }} website on a desktop browser
                 </figcaption>
             </figure>
             <figure class="showcase-phone">
                 <video
                     class="showcase-video"
-                    src="/assets/video/taor-mobile.mp4"
-                    poster="/assets/video/taor-mobile.jpg"
+                    src="/assets/video/{{ feature.video }}-mobile.mp4"
+                    poster="/assets/video/{{ feature.video }}-mobile.jpg"
                     width="390"
                     height="844"
                     muted
@@ -396,26 +416,61 @@ scripts: ['showcase.js']
                     preload="none"
                 ></video>
                 <figcaption class="visually-hidden">
-                    Scrolling through The Art of Rucking website on a phone
+                    Scrolling through {{ feature.name }} website on a phone
                 </figcaption>
             </figure>
         </div>
         <div class="showcase-text">
-            <p>
-                A veteran-led ruck training gym in Killeen, Texas. I rebuilt their site from
-                Squarespace into a fast, hand-coded site with the weekly class board, an interview
-                request form that lands in the owner's inbox, and the apparel shop one click away.
-            </p>
+            <p>{{ feature.description }}</p>
             <ul class="showcase-tags">
-                <li>Custom design</li>
-                <li>Mobile-first</li>
-                <li>Request form</li>
-                <li>Domain and business email</li>
+                {% for tag in feature.tags %}
+                <li>{{ tag }}</li>
+                {% endfor %}
             </ul>
-            <a class="btn" href="https://theartofrucking.com/" target="_blank" rel="noopener">
+            <a class="btn" href="{{ feature.url }}" target="_blank" rel="noopener">
                 Visit the live site
             </a>
         </div>
+    </div>
+    <div class="container work-more">
+        {% for project in work.slice(1) %}
+        <article class="work-card reveal">
+            <figure class="showcase-browser">
+                <div class="showcase-bar" aria-hidden="true">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                    <b>{{ project.domain }}</b>
+                </div>
+                <video
+                    class="showcase-video"
+                    src="/assets/video/{{ project.video }}-desktop.mp4"
+                    poster="/assets/video/{{ project.video }}-desktop.jpg"
+                    width="1280"
+                    height="720"
+                    muted
+                    loop
+                    playsinline
+                    preload="none"
+                ></video>
+                <figcaption class="visually-hidden">
+                    Scrolling through {{ project.name }} website on a desktop browser
+                </figcaption>
+            </figure>
+            <div class="showcase-text">
+                <h3>{{ project.name }}</h3>
+                <p>{{ project.description }}</p>
+                <ul class="showcase-tags">
+                    {% for tag in project.tags %}
+                    <li>{{ tag }}</li>
+                    {% endfor %}
+                </ul>
+                <a href="{{ project.url }}" target="_blank" rel="noopener">
+                    Visit {{ project.domain }}
+                </a>
+            </div>
+        </article>
+        {% endfor %}
     </div>
 </section>
 

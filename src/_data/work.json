@@ -1,0 +1,18 @@
+[
+    {
+        "name": "Jordi Does It",
+        "url": "https://jordidoesit.com/",
+        "domain": "jordidoesit.com",
+        "video": "jordi",
+        "description": "Custom press-on nails, handmade to order by Jordan Sylve. I built this one-page site with a price menu, a photo sizing guide, a gallery of recent sets and ordering through Instagram.",
+        "tags": ["Custom design", "Mobile-first", "Instagram ordering", "Domain setup"]
+    },
+    {
+        "name": "The Art of Rucking",
+        "url": "https://theartofrucking.com/",
+        "domain": "theartofrucking.com",
+        "video": "taor",
+        "description": "A veteran-led ruck training gym in Killeen, Texas. I rebuilt their site from Squarespace into a fast, hand-coded site with the weekly class board, an interview request form that lands in the owner's inbox, and the apparel shop one click away.",
+        "tags": ["Custom design", "Mobile-first", "Request form", "Domain and business email"]
+    }
+]
