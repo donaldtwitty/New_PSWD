@@ -813,6 +813,40 @@ blockquote footer b {
     object-fit: contain;
 }
 
+/* Short review, full width above the longer ones */
+.quote-feature {
+    margin-bottom: 24px;
+}
+
+.quote-feature blockquote p {
+    font: 700 clamp(1.5rem, 3vw, 2.2rem)/1.25 var(--font-display);
+    text-wrap: balance;
+}
+
+.quote-feature blockquote footer {
+    flex-wrap: wrap;
+}
+
+.quote-rating {
+    margin-left: auto;
+    text-align: right;
+}
+
+.quote-stars {
+    display: block;
+    font-size: 1.15rem;
+    letter-spacing: 0.1em;
+    color: #fbbc04;
+}
+
+@media (max-width: 480px) {
+    .quote-rating {
+        width: 100%;
+        margin-left: 0;
+        text-align: left;
+    }
+}
+
 /* Forms */
 
 form {
