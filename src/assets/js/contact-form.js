@@ -18,6 +18,7 @@
     }
 
     const endpoint = form.dataset.endpoint;
+    const autoReplyEndpoint = form.dataset.autoReply;
     const contactEmail = form.dataset.contactEmail;
     const submitButton = form.querySelector('button[type="submit"]');
     const result = document.getElementById('result');
@@ -114,6 +115,19 @@
         }
     }
 
+    // Best effort: the request has already been sent, so failures are ignored
+    function requestAutoReply() {
+        if (!autoReplyEndpoint || form.elements.botcheck?.checked) {
+            return;
+        }
+        fetch(autoReplyEndpoint, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ name: fieldValue('name'), email: fieldValue('email') }),
+            keepalive: true,
+        }).catch(() => {});
+    }
+
     async function handleSubmit(event) {
         event.preventDefault();
 
@@ -131,6 +145,7 @@
         submitButton.textContent = 'Sending…';
         try {
             await sendToInbox();
+            requestAutoReply();
             showResult(
                 `Thanks, ${fieldValue('name')}. Your request was sent, and I'll be in touch soon.`,
                 { sent: true }

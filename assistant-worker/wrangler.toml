@@ -21,3 +21,21 @@ namespace_id = "1001"
   [ratelimits.simple]
   limit = 15
   period = 60
+
+# Contact form auto reply: at most 2 a minute from one visitor, 10 a minute in all
+# (counted separately in each Cloudflare location)
+[[ratelimits]]
+name = "REPLY_LIMITER"
+namespace_id = "1002"
+
+  [ratelimits.simple]
+  limit = 2
+  period = 60
+
+[[ratelimits]]
+name = "REPLY_TOTAL_LIMITER"
+namespace_id = "1003"
+
+  [ratelimits.simple]
+  limit = 10
+  period = 60

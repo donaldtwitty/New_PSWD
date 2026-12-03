@@ -11,12 +11,17 @@
  *              has started, the stream ends with ERROR_MARK so the widget can
  *              show a friendly message.
  *
+ * POST /auto-reply   body: { "name": "...", "email": "..." }
+ *              emails the contact form's confirmation (see auto-reply.js)
+ *
  * Settings (wrangler.toml [vars] and secrets):
  *   ANTHROPIC_API_KEY  secret, set with `npx wrangler secret put ANTHROPIC_API_KEY`
+ *   RESEND_API_KEY     secret, set with `npx wrangler secret put RESEND_API_KEY`
  *   ALLOWED_ORIGINS    comma-separated sites allowed to use the chat
  *   MOCK               "1" sends canned replies without calling Claude (local testing)
  */
 import Anthropic from '@anthropic-ai/sdk';
+import { checkVisitor, sendAutoReply } from './auto-reply.js';
 import { SYSTEM_PROMPT } from './knowledge.js';
 
 const MODEL = 'claude-opus-5-5';
@@ -34,6 +39,9 @@ export default {
 
         if (request.method === 'OPTIONS') {
             return new Response(null, { status: cors ? 204 : 403, headers: cors || {} });
+        }
+        if (url.pathname === '/auto-reply' && request.method === 'POST') {
+            return handleAutoReply(request, env, cors);
         }
         if (url.pathname !== '/chat' || request.method !== 'POST') {
             return reply(404, 'Not found.', cors);
@@ -83,6 +91,37 @@ export default {
         });
     },
 };
+
+async function handleAutoReply(request, env, cors) {
+    if (!cors) {
+        return reply(403, 'This site is not allowed to use the auto reply.', null);
+    }
+    const ip = request.headers.get('CF-Connecting-IP') || 'unknown';
+    const limits = [
+        [env.REPLY_LIMITER, ip],
+        [env.REPLY_TOTAL_LIMITER, 'all'],
+    ];
+    for (const [limiter, key] of limits) {
+        // No limiter means no sending, so a config mistake can't open this up
+        if (!limiter || !(await limiter.limit({ key })).success) {
+            return reply(429, 'Too many requests.', cors);
+        }
+    }
+
+    let visitor;
+    try {
+        visitor = checkVisitor(await request.json());
+    } catch (error) {
+        return reply(400, 'Invalid request.', cors);
+    }
+    try {
+        await sendAutoReply(visitor, env);
+    } catch (error) {
+        console.error('Auto reply failed:', error.message);
+        return reply(502, 'The auto reply was not sent.', cors);
+    }
+    return reply(202, 'OK', cors);
+}
 
 async function claudeReply(messages, env, write) {
     const client = new Anthropic({ apiKey: env.ANTHROPIC_API_KEY });

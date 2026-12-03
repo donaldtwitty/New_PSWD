@@ -62,7 +62,13 @@ closer: false
                     <b>Web3Forms</b>
                     delivers contact form messages to my inbox.
                 </li>
-                {%- if assistant.endpoint %}
+                {%- if autoReply.endpoint %}
+                <li>
+                    <b>Resend</b>
+                    sends the confirmation email after you use the contact form. It receives your
+                    first name and email address, passed along by Cloudflare.
+                </li>
+                {%- endif %} {%- if assistant.endpoint %}
                 <li>
                     <b>Anthropic</b>
                     provides Claude, the AI model behind {{ assistant.name }}. It processes chat

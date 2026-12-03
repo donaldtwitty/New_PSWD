@@ -42,6 +42,20 @@ The API key lives only in Cloudflare as a secret. It is never in the website or 
    `/chat`, then commit and push. The chat button and the "Meet Glyph" section appear on the
    live site after the deploy.
 
+## Contact form auto reply
+
+`POST /auto-reply` (`src/auto-reply.js`) emails people who use the contact form, through Resend.
+Web3Forms still delivers the request, so a failed auto reply never loses a lead.
+
+1. In Resend, add the domain, then add the DNS records it shows in Porkbun. Don't change the
+   Zoho MX or SPF records on the root domain.
+2. Create an API key that can only send, for this domain, if Resend offers that.
+3. From this folder: `npx wrangler secret put RESEND_API_KEY`, then `npm run deploy`.
+
+Limits: one email per address per 24 hours, 2 requests a minute per visitor, 10 a minute overall
+(per Cloudflare location), plus Resend's free limit of 100 a day. The visitor's message is never
+included. Turn it off by building the site with `AUTO_REPLY_ENDPOINT` empty.
+
 ## Local testing
 
 - `npm run mock` runs the worker on http://localhost:8787 with canned replies (no key, no cost).
