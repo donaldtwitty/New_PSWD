@@ -452,7 +452,7 @@
                 text.textContent =
                     'Sent! Donald has the chat and will reply to ' +
                     email +
-                    ', usually within one business day.';
+                    ', usually within two business days.';
                 item.append(img, text);
                 scrollToEnd();
             })
