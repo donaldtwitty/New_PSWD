@@ -31,8 +31,29 @@
         return document.getElementById(id).value.trim();
     }
 
-    function showResult(message, { requestText = '', sendOptions = false } = {}) {
+    // Glyph's thumbs up appears only after a request is sent
+    function showGlyph(show) {
+        const existing = result.querySelector('.form-glyph');
+        if (!show) {
+            existing?.remove();
+            return;
+        }
+        if (existing) {
+            return;
+        }
+        const glyph = document.createElement('img');
+        glyph.className = 'form-glyph';
+        glyph.src = '/assets/img/glyph/glyph-thumbs.webp';
+        glyph.alt = '';
+        glyph.width = 116;
+        glyph.height = 140;
+        result.prepend(glyph);
+    }
+
+    function showResult(message, { requestText = '', sendOptions = false, sent = false } = {}) {
         result.classList.add('is-visible');
+        result.classList.toggle('is-sent', sent);
+        showGlyph(sent);
         resultMessage.textContent = message;
         resultText.textContent = requestText;
         resultText.hidden = !requestText;
@@ -111,7 +132,8 @@
         try {
             await sendToInbox();
             showResult(
-                `Thanks, ${fieldValue('name')}. Your request was sent, and I'll be in touch soon.`
+                `Thanks, ${fieldValue('name')}. Your request was sent, and I'll be in touch soon.`,
+                { sent: true }
             );
             form.reset();
             preselectPackage();

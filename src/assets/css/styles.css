@@ -1664,6 +1664,39 @@ details p {
     color: var(--color-muted);
 }
 
+/* Request sent: Glyph beside the confirmation */
+.form-result.is-sent {
+    flex-direction: row;
+    align-items: center;
+    gap: 22px;
+    padding: 20px 24px;
+    font-size: 1.1rem;
+    line-height: 1.5;
+}
+
+.form-result.is-sent pre,
+.form-result.is-sent .cta-row {
+    display: none;
+}
+
+.form-glyph {
+    flex-shrink: 0;
+    width: 116px;
+    height: auto;
+}
+
+@media (max-width: 480px) {
+    .form-result.is-sent {
+        gap: 14px;
+        padding: 16px;
+        font-size: 1rem;
+    }
+
+    .form-glyph {
+        width: 88px;
+    }
+}
+
 /* Glyph chat assistant (src/_includes/partials/assistant.njk) */
 
 .assistant {
