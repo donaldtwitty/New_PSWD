@@ -9,7 +9,7 @@
  *   - Resend's Idempotency-Key limits each address to one email per 24 hours
  */
 const RESEND_URL = 'https://api.resend.com/emails';
-const FROM = 'Donald C. Twitty, Jr. <info@purposefulsolutionswebdesign.com>';
+const FROM = 'Purposeful Solutions Web Design <info@purposefulsolutionswebdesign.com>';
 const REPLY_TO = 'info@purposefulsolutionswebdesign.com';
 const SUBJECT = 'I got your request';
 const BOOKING_URL = 'https://purposefulsolutionswebdesign.zohobookings.com/5023664000000038010';
