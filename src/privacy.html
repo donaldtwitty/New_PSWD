@@ -80,6 +80,13 @@ closer: false
                     passes chat messages between this site and Anthropic. Like most hosts, it may
                     log technical details such as IP addresses for security and to limit abuse.
                 </li>
+                {%- endif %} {%- if site.payments.enabled %}
+                <li>
+                    <b>Square</b>
+                    processes care plan payments and invoice payments, on Square's own secure
+                    checkout and under Square's privacy policy. I receive your name, email and
+                    payment amount, never your full card number.
+                </li>
                 {%- endif %}
                 <li>
                     <b>Zoho Mail</b>

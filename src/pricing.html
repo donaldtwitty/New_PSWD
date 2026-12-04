@@ -100,6 +100,11 @@ description: 'Website packages from $800, monthly care plans and add-ons. Fixed 
                         <span>$149 / mo</span>
                     </div>
                 </div>
+                {%- if site.payments.enabled %}
+                <div class="cta-row pay-link">
+                    <a class="btn btn--ghost" href="/pay.html">Start a care plan</a>
+                </div>
+                {%- endif %}
             </div>
             <div class="card price-panel">
                 <h3>Add-ons</h3>
@@ -128,6 +133,12 @@ description: 'Website packages from $800, monthly care plans and add-ons. Fixed 
             are billed at cost. Work outside a quote or care plan is $95 per hour, approved by you
             in advance.
         </p>
+        {%- if site.payments.enabled %}
+        <p class="note">
+            Already a client?
+            <a href="/pay.html">Make a payment online.</a>
+        </p>
+        {%- endif %}
     </div>
 </div>
 <div class="section section--alt">

@@ -1,0 +1,84 @@
+---
+title: 'Make a Payment | Purposeful Solutions Web Design'
+description: 'Start a monthly care plan, or see how deposits and final payments are billed.'
+closer: false
+noindex: true
+---
+
+{#- Care plan buttons go to Square Payment Links set in src/_data/site.json (payments). Deposits and
+final payments are Square invoices, paid by bank transfer, so they have no button. -#} {%- set pay =
+site.payments -%}
+<div class="page-hero">
+    <div class="container page-head">
+        <p class="eyebrow">Payments</p>
+        <h1>Make a payment</h1>
+        <p class="lede">
+            Every payment goes through Square's secure checkout. Your payment details go straight to
+            Square, never to me.
+        </p>
+    </div>
+</div>
+<div class="section section--tight">
+    <div class="container">
+        <div class="two-col spaced">
+            <div class="card price-panel pay-panel">
+                <h3>Deposit or final payment</h3>
+                <p>
+                    I'll email you a secure Square invoice for each deposit and final payment. Open
+                    it and pay by bank transfer straight from your bank account. No card needed.
+                </p>
+                <p>Bank transfers usually take a few business days to clear.</p>
+            </div>
+            {%- if pay.essentialUrl or pay.growthUrl %}
+            <div class="card price-panel pay-panel">
+                <h3>Care plans</h3>
+                <div class="price-rows">
+                    {%- if pay.essentialUrl %}
+                    <div>
+                        <span>
+                            Essential
+                            <small>Backups, security checks, updates, 30 minutes of edits</small>
+                        </span>
+                        <span>$79 / mo</span>
+                    </div>
+                    {%- endif %} {%- if pay.growthUrl %}
+                    <div>
+                        <span>
+                            Growth
+                            <small>
+                                Essential plus 2 hours of edits and a monthly search and AI
+                                visibility check
+                            </small>
+                        </span>
+                        <span>$149 / mo</span>
+                    </div>
+                    {%- endif %}
+                </div>
+                <div class="cta-row">
+                    {%- if pay.essentialUrl %}
+                    <a class="btn" href="{{ pay.essentialUrl }}" target="_blank" rel="noopener">
+                        Start Essential
+                    </a>
+                    {%- endif %} {%- if pay.growthUrl %}
+                    <a
+                        class="btn btn--ghost"
+                        href="{{ pay.growthUrl }}"
+                        target="_blank"
+                        rel="noopener"
+                    >
+                        Start Growth
+                    </a>
+                    {%- endif %}
+                </div>
+            </div>
+            {%- endif %}
+        </div>
+        <p class="note">
+            Care plans renew monthly and you can cancel any time. To change or cancel, if you
+            haven't received your invoice, or with any question about a payment, email
+            <a href="mailto:{{ site.email }}">{{ site.email }}</a>
+            or call
+            <a href="tel:{{ site.phone }}">{{ site.phoneDisplayHtml | safe }}</a>
+        </p>
+    </div>
+</div>

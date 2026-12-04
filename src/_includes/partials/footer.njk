@@ -27,6 +27,9 @@
         <span>Recognized as a Veteran-Owned Business by the Texas Veterans Commission.</span>
         <span class="footer-links">
             <a href="/privacy.html">Privacy policy</a>
+            {%- if site.payments.enabled %}
+            <a href="/pay.html">Make a payment</a>
+            {%- endif %}
             {%- if site.googleBusinessUrl %}
             <a href="{{ site.googleBusinessUrl }}" target="_blank" rel="noopener">Google reviews</a>
             {%- endif %}

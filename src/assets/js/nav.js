@@ -1,7 +1,7 @@
 /**
  * Compact menu for small screens (every page)
  *
- * Below 720px the header links fold behind a "Menu" button. The CSS only
+ * At 900px and below the header links fold behind a "Menu" button. The CSS only
  * hides the links when the page has the "js" class (set in each page's
  * head), so without JavaScript the links stay visible.
  */
@@ -14,7 +14,7 @@
         return;
     }
 
-    const desktopQuery = window.matchMedia('(min-width: 721px)');
+    const desktopQuery = window.matchMedia('(min-width: 901px)');
 
     function setOpen(open) {
         toggle.setAttribute('aria-expanded', String(open));

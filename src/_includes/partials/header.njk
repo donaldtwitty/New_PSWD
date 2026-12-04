@@ -10,6 +10,9 @@
             {%- for item in site.nav %}
             <a href="{{ item.url }}" {%- if item.url == page.url %} aria-current="page"{% endif %}>{{ item.label }}</a>
             {%- endfor %}
+            {%- if site.payments.enabled %}
+            <a href="/pay.html" {%- if page.url == '/pay.html' %} aria-current="page"{% endif %}>Make a payment</a>
+            {%- endif %}
             <a class="btn" href="{{ site.cta.url }}" {%- if site.cta.url == page.url %} aria-current="page"{% endif %}>{{ site.cta.label }}</a>
         </nav>
     </div>

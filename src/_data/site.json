@@ -16,6 +16,12 @@
     "analytics": {
         "goatcounterCode": ""
     },
+    "payments": {
+        "_note": "enabled shows the Pay page and its menu, footer and Pricing links. Care plan URLs are Square Payment Links; each button shows once its URL is set. Deposits and final payments are billed as Square invoices (bank transfer only), so they have no link here.",
+        "enabled": true,
+        "essentialUrl": "https://square.link/u/k1BRCWOe",
+        "growthUrl": "https://square.link/u/QR0YnxYt"
+    },
     "bookingUrl": "https://purposefulsolutionswebdesign.zohobookings.com/5023664000000038010",
     "googleBusinessUrl": "",
     "linkedInUrl": "https://www.linkedin.com/company/purposefulsolutionswebdesign/",

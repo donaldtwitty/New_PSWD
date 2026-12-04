@@ -1485,6 +1485,22 @@ main:has(> .page-hero:only-child) {
     color: var(--color-muted);
 }
 
+/* Pay page panels */
+.pay-panel p {
+    color: var(--color-muted);
+}
+
+.pay-panel p + p {
+    margin-top: 12px;
+}
+
+.pay-panel .cta-row,
+.pay-link {
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 20px;
+}
+
 /* Long-form text (privacy policy) */
 
 .prose {
@@ -2289,8 +2305,9 @@ details p {
     }
 }
 
-/* Compact menu: only when JavaScript is running, so links never get stuck hidden */
-@media (max-width: 720px) {
+/* Compact menu: only when JavaScript is running, so links never get stuck hidden.
+   900px is where the full menu (with "Make a payment") stops fitting on one line. */
+@media (max-width: 900px) {
     .js .menu-toggle {
         display: inline-flex;
     }
