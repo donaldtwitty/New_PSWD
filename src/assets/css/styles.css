@@ -171,6 +171,11 @@ h3 {
     margin-top: 16px;
 }
 
+/* A card beside text that should keep its own height (San Antonio page) */
+.area-panel {
+    align-self: start;
+}
+
 /* Small uppercase label above a heading */
 .eyebrow {
     font-family: var(--font-mono);

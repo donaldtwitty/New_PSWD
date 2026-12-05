@@ -37,6 +37,7 @@
     "footerNav": [
         { "label": "Services", "url": "/services.html" },
         { "label": "Pricing", "url": "/pricing.html" },
+        { "label": "San Antonio", "url": "/san-antonio-web-design.html" },
         { "label": "Contact", "url": "/contact.html" }
     ]
 }
