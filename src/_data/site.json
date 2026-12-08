@@ -14,7 +14,7 @@
         "accessKey": "946996f1-f0d4-47b0-948c-cfe437c5945a"
     },
     "analytics": {
-        "goatcounterCode": ""
+        "goatcounterCode": "pswd"
     },
     "payments": {
         "_note": "enabled shows the Pay page and its menu, footer and Pricing links. Care plan URLs are Square Payment Links; each button shows once its URL is set. Deposits and final payments are billed as Square invoices (bank transfer only), so they have no link here.",
