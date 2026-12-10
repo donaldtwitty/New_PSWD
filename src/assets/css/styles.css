@@ -2370,3 +2370,49 @@ details p {
         padding: 22px;
     }
 }
+
+/* Home: Meet Glyph video */
+
+.glyph-intro {
+    display: grid;
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+    align-items: center;
+    gap: 48px;
+}
+
+.glyph-intro-text {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.glyph-intro-text .cta-row {
+    margin-top: 6px;
+}
+
+.glyph-video video {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 9;
+    border-radius: var(--radius);
+    background: #000;
+    box-shadow:
+        0 0 0 1px var(--color-line),
+        14px 14px 0 0 rgb(162 116 255 / 0.16);
+}
+
+@media (max-width: 900px) {
+    .glyph-intro {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 28px;
+    }
+}
+
+/* Asterisk after a package price, explained in the note under the tiers */
+.price-mark {
+    margin-left: 2px;
+    font-size: 0.55em;
+    vertical-align: super;
+    color: var(--color-muted);
+}

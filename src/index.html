@@ -375,6 +375,45 @@ scripts: ['showcase.js']
     </div>
 </section>
 
+<section class="section" aria-labelledby="glyph-title">
+    <div class="container glyph-intro reveal">
+        <div class="glyph-intro-text">
+            <p class="eyebrow">Meet Glyph</p>
+            <h2 id="glyph-title">Up at 2 a.m. with a question? Glyph is too.</h2>
+            <p class="lede">
+                Glyph is the assistant on this site. Ask him about pricing, how long a site takes
+                and what's included, and he answers right away. When you're ready to talk to a
+                person, he'll help you book a free video call with me.
+            </p>
+            <p class="lede">I can build the same kind of assistant for your website.</p>
+            <div class="cta-row">
+                <button class="btn" type="button" data-assistant-open>Chat with Glyph</button>
+            </div>
+        </div>
+        <figure class="glyph-video">
+            <video
+                src="/assets/video/meet-glyph.mp4"
+                poster="/assets/video/meet-glyph.jpg"
+                width="1280"
+                height="720"
+                controls
+                playsinline
+                preload="none"
+            >
+                <track
+                    kind="captions"
+                    src="/assets/video/meet-glyph.vtt"
+                    srclang="en"
+                    label="English"
+                />
+            </video>
+            <figcaption class="visually-hidden">
+                Donald introduces Glyph, the chat assistant on this website
+            </figcaption>
+        </figure>
+    </div>
+</section>
+
 <section class="section" aria-labelledby="work-title">
     {# Projects come from src/_data/work.json, newest first. The first is the feature. #} {% set
     feature = work[0] %}

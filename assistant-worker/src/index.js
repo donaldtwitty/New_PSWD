@@ -164,7 +164,7 @@ async function mockReply(messages, write) {
         "I'm Glyph, running in test mode, so this is a sample answer. Donald builds websites for small businesses, churches and nonprofits. Want to talk it through? Book a free call: https://purposefulsolutionswebdesign.zohobookings.com/5023664000000038010";
     if (/cost|price|how much/.test(question)) {
         text =
-            'Test mode answer: Starter starts at $800, Standard is $1,200 to $1,800, and Pro starts at $2,000. You get a fixed quote in writing first. Details: https://purposefulsolutionswebdesign.com/pricing.html';
+            'Test mode answer: Starter starts at $800, Standard is $1,800 to $2,400, and Pro starts at $3,000. You get a fixed quote in writing first. Details: https://purposefulsolutionswebdesign.com/pricing.html';
     }
     for (const word of text.split(/(?<= )/)) {
         await write(word);
